@@ -1,0 +1,25 @@
+{
+  "name": "wavemaster-pro-investment-tax-calculator",
+  "version": "5.1.0",
+  "description": "Investment tax and fee calculator for Korean and US stock markets",
+  "main": "taxCalculator.js",
+  "scripts": {
+    "test": "node test.js",
+    "demo": "node taxCalculator.js"
+  },
+  "keywords": [
+    "investment",
+    "tax",
+    "calculator",
+    "korea",
+    "us",
+    "stock",
+    "trading",
+    "fees"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}
