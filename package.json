@@ -1,0 +1,32 @@
+{
+  "name": "wavemaster-pro",
+  "version": "5.1.0",
+  "description": "Advanced cryptocurrency trading indicators - MACD implementation",
+  "main": "src/indicators/macd.js",
+  "scripts": {
+    "test": "node tests/macd.test.js",
+    "test:verbose": "node tests/macd.test.js --verbose",
+    "demo": "node examples/demo.js"
+  },
+  "keywords": [
+    "trading",
+    "cryptocurrency",
+    "indicators",
+    "MACD",
+    "technical-analysis",
+    "bitcoin",
+    "finance"
+  ],
+  "author": "WaveMaster Pro Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kimseho-2025/WaveMaster_Pro_v5.1_Debugged.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kimseho-2025/WaveMaster_Pro_v5.1_Debugged/issues"
+  }
+}
