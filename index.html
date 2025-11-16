@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaveMaster Pro v5.1 - 엘리어트 파동 분석</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🌊 WaveMaster Pro v5.1</h1>
+        <p class="subtitle">엘리어트 파동 • 코스톨라니 달걀 • 피보나치 수열</p>
+        <p class="tagline">"자연의 법칙과 우주의 신비로 시장을 읽다"</p>
+      </div>
+    </header>
+
+    <!-- 상태 메시지 -->
+    <div id="status" class="status" style="display: none;"></div>
+
+    <!-- 입력 섹션 -->
+    <section class="input-section card">
+      <h2>1️⃣ 데이터 입력</h2>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="symbolName">종목명</label>
+          <input type="text" id="symbolName" placeholder="예: 삼성전자 (005930)" value="삼성전자">
+        </div>
+
+        <div class="form-group">
+          <label for="marketSelect">시장 선택</label>
+          <select id="marketSelect">
+            <option value="KR" selected>한국 (KR)</option>
+            <option value="US">미국 (US)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="entryPrice">진입가 (원)</label>
+          <input type="number" id="entryPrice" placeholder="예: 58000" value="58000">
+        </div>
+
+        <div class="form-group">
+          <label for="investmentAmount">투자금액 (원)</label>
+          <input type="number" id="investmentAmount" placeholder="예: 10000000" value="10000000">
+        </div>
+
+        <div class="form-group">
+          <label for="profileSelect">리스크 프로필</label>
+          <select id="profileSelect">
+            <option value="conservative">보수적 (손절 -5%, 목표 +10%)</option>
+            <option value="moderate" selected>중립적 (손절 -7%, 목표 +15%)</option>
+            <option value="aggressive">공격적 (손절 -10%, 목표 +30%)</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="csvFile">CSV 파일 업로드 (Investing.com 형식)</label>
+          <input type="file" id="csvFile" accept=".csv">
+          <small class="help-text">
+            필수 컬럼: 날짜, 종가, 시가, 고가, 저가, 거래량
+          </small>
+        </div>
+      </div>
+
+      <button id="analyzeBtn" class="btn btn-primary btn-large" disabled>
+        🚀 분석 시작
+      </button>
+    </section>
+
+    <!-- 데이터 미리보기 -->
+    <section id="dataPreview" class="card" style="display: none;"></section>
+
+    <!-- 결과 섹션 -->
+    <div id="results" style="display: none;">
+
+      <!-- 기술적 지표 -->
+      <section class="card">
+        <h2>📊 기술적 지표 (14개)</h2>
+        <div id="technicalIndicators"></div>
+      </section>
+
+      <!-- 엘리어트 파동 -->
+      <section class="card highlight-card">
+        <h2>🌊 엘리어트 파동 분석</h2>
+        <div id="elliottWave"></div>
+      </section>
+
+      <!-- 피보나치 -->
+      <section class="card highlight-card">
+        <h2>✨ 피보나치 레벨</h2>
+        <div id="fibonacci"></div>
+      </section>
+
+      <!-- 코스톨라니 달걀 -->
+      <section class="card highlight-card">
+        <h2>🥚 코스톨라니 달걀 이론</h2>
+        <div id="kostolanyEgg"></div>
+      </section>
+
+      <!-- 리스크 & 세금 -->
+      <section class="card">
+        <h2>💰 리스크 프로필 & 세금 계산</h2>
+        <div id="riskTax"></div>
+      </section>
+
+      <!-- 프롬프트 생성 -->
+      <section class="card">
+        <h2>🤖 AI 프롬프트 생성</h2>
+
+        <div class="prompt-section">
+          <div class="prompt-header">
+            <h3>1차 프롬프트 (기술적 분석 검증)</h3>
+            <button id="copyPhase1" class="btn btn-secondary">📋 복사</button>
+          </div>
+          <textarea id="prompt1" class="prompt-textarea" readonly></textarea>
+        </div>
+
+        <div class="prompt-section mt-3">
+          <div class="prompt-header">
+            <h3>2차 프롬프트 (투자 가이드)</h3>
+            <button id="copyPhase2" class="btn btn-secondary">📋 복사</button>
+          </div>
+          <textarea id="prompt2" class="prompt-textarea" readonly>1차 검증 완료 후 생성됩니다.</textarea>
+          <small class="help-text mt-2">
+            1차 프롬프트로 받은 검증 결과를 별도로 입력하면 2차 프롬프트가 생성됩니다.
+          </small>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+      <p>
+        WaveMaster Pro v5.1 Debugged |
+        엘리어트 파동 이론 • 코스톨라니 달걀 • 피보나치 수열
+      </p>
+      <p class="footer-note">
+        본 분석 도구는 참고용이며, 투자 결정은 본인의 책임입니다.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript 모듈 로드 -->
+  <script src="js/technical-indicators.js"></script>
+  <script src="js/elliott-wave.js"></script>
+  <script src="js/costolany-egg.js"></script>
+  <script src="js/fibonacci.js"></script>
+  <script src="js/risk-tax-calculator.js"></script>
+  <script src="js/csv-parser.js"></script>
+  <script src="js/prompt-generator.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
